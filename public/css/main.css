@@ -1,0 +1,7 @@
+/* Custom main styles */
+body {
+  font-family: 'Inter', sans-serif;
+}
+.active {
+  border-bottom: 2px solid #38bdf8;
+}

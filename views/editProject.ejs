@@ -1,0 +1,43 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/navbar', { page }) %>
+<h1 class="text-3xl font-bold mb-4">Edit Project - <%= project.title %></h1>
+<form method="post" action="/solutions/editProject" class="space-y-4">
+  <input type="hidden" name="id" value="<%= project.id %>"/>
+  <div class="form-control">
+    <label class="label"><span class="label-text">Title</span></label>
+    <input name="title" type="text" required class="input input-bordered" value="<%= project.title %>" />
+  </div>
+  <div class="form-control">
+    <label class="label"><span class="label-text">Feature Image URL</span></label>
+    <input name="feature_img_url" type="url" required class="input input-bordered" value="<%= project.feature_img_url %>" />
+  </div>
+  <div class="form-control">
+    <label class="label"><span class="label-text">Sector</span></label>
+    <select name="sector_id" required class="select select-bordered">
+      <% sectors.forEach(sector => { %>
+        <option value="<%= sector.id %>" <%= (project.sector_id == sector.id) ? "selected" : "" %>><%= sector.sector_name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="form-control">
+    <label class="label"><span class="label-text">Intro (short)</span></label>
+    <textarea name="intro_short" required class="textarea textarea-bordered"><%= project.intro_short %></textarea>
+  </div>
+  <div class="form-control">
+    <label class="label"><span class="label-text">Summary (short)</span></label>
+    <textarea name="summary_short" required class="textarea textarea-bordered"><%= project.summary_short %></textarea>
+  </div>
+  <div class="form-control">
+    <label class="label"><span class="label-text">Impact</span></label>
+    <textarea name="impact" required class="textarea textarea-bordered"><%= project.impact %></textarea>
+  </div>
+  <div class="form-control">
+    <label class="label"><span class="label-text">Original Source URL</span></label>
+    <input name="original_source_url" type="url" required class="input input-bordered" value="<%= project.original_source_url %>" />
+  </div>
+  <div class="flex gap-2">
+    <button class="btn btn-primary">Update Project</button>
+    <a class="btn btn-error" href="/solutions/deleteProject/<%= project.id %>">Delete Project</a>
+  </div>
+</form>
+<%- include('partials/foot') %>

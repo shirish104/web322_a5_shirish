@@ -1,0 +1,12 @@
+<div class="navbar bg-base-100 rounded-2xl shadow mb-6">
+  <div class="flex-1">
+    <a href="/" class="btn btn-ghost text-xl">Climate Solutions</a>
+  </div>
+  <div class="flex-none gap-2">
+    <a class="btn <%= (page == '/') ? 'btn-primary' : 'btn-ghost' %>" href="/">Home</a>
+    <a class="btn <%= (page == '/solutions/projects') ? 'btn-primary' : 'btn-ghost' %>" href="/solutions/projects">Projects</a>
+    <a class="btn <%= (page == '/solutions/addProject') ? 'btn-primary' : 'btn-ghost' %>" href="/solutions/addProject">Add Project</a>
+  </div>
+</div>
+<a class="btn <%= (page == '/about') ? 'btn-primary' : 'btn-ghost' %>" href="/about">About</a>
+

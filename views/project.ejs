@@ -1,0 +1,25 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/navbar', { page }) %>
+
+<% if (!project) { %>
+  <div class="alert alert-error">Project not found.</div>
+<% } else { %>
+  <div class="card bg-base-100 shadow-xl">
+    <figure><img src="<%= project.feature_img_url %>" alt="<%= project.title %>" class="w-full h-80 object-cover"/></figure>
+    <div class="card-body">
+      <h1 class="card-title text-3xl"><%= project.title %></h1>
+      <div class="badge badge-outline mt-1"><%= project.Sector ? project.Sector.sector_name : '' %></div>
+      <p class="mt-4"><%= project.intro_short %></p>
+      <h3 class="text-xl font-semibold mt-4">Summary</h3>
+      <p class="opacity-90"><%= project.summary_short %></p>
+      <h3 class="text-xl font-semibold mt-4">Impact</h3>
+      <p class="opacity-90"><%= project.impact %></p>
+      <div class="card-actions justify-between mt-6">
+        <a class="btn" href="/solutions/projects">Back to Projects</a>
+        <a class="btn btn-outline" href="<%= project.original_source_url %>" target="_blank">Original Source</a>
+      </div>
+    </div>
+  </div>
+<% } %>
+
+<%- include('partials/foot') %>

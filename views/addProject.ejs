@@ -1,0 +1,39 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/navbar', { page }) %>
+<h1 class="text-3xl font-bold mb-4">Add Project</h1>
+<form method="post" action="/solutions/addProject" class="space-y-4">
+  <div class="form-control">
+    <label class="label"><span class="label-text">Title</span></label>
+    <input name="title" type="text" required class="input input-bordered" />
+  </div>
+  <div class="form-control">
+    <label class="label"><span class="label-text">Feature Image URL</span></label>
+    <input name="feature_img_url" type="url" required class="input input-bordered" />
+  </div>
+  <div class="form-control">
+    <label class="label"><span class="label-text">Sector</span></label>
+    <select name="sector_id" required class="select select-bordered">
+      <% sectors.forEach(sector => { %>
+        <option value="<%= sector.id %>"><%= sector.sector_name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="form-control">
+    <label class="label"><span class="label-text">Intro (short)</span></label>
+    <textarea name="intro_short" required class="textarea textarea-bordered"></textarea>
+  </div>
+  <div class="form-control">
+    <label class="label"><span class="label-text">Summary (short)</span></label>
+    <textarea name="summary_short" required class="textarea textarea-bordered"></textarea>
+  </div>
+  <div class="form-control">
+    <label class="label"><span class="label-text">Impact</span></label>
+    <textarea name="impact" required class="textarea textarea-bordered"></textarea>
+  </div>
+  <div class="form-control">
+    <label class="label"><span class="label-text">Original Source URL</span></label>
+    <input name="original_source_url" type="url" required class="input input-bordered" />
+  </div>
+  <button class="btn btn-primary">Create Project</button>
+</form>
+<%- include('partials/foot') %>

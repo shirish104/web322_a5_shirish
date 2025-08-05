@@ -1,0 +1,16 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/navbar', { page }) %>
+
+<section class="hero bg-base-100 rounded-2xl shadow mb-6">
+  <div class="hero-content flex-col lg:flex-row">
+    <img src="https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=800&q=80" class="max-w-sm rounded-box shadow-2xl" alt="Scenic banner"/>
+    <div class="lg:ml-6">
+      <h1 class="text-4xl font-bold">About</h1>
+      <p class="py-4">Hello, I’m <strong>Shirish Lama</strong> (143293231). I’m currently studying Computer Programming at Seneca College.</p>
+      <p class="py-2">This site was built for WEB322 Assignment 5. It uses PostgreSQL with Sequelize to store and manage climate solution projects. You can browse projects, add new ones and edit or delete them all backed by a real database.</p>
+      <a href="/solutions/projects" class="btn btn-primary mt-4">View Projects</a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/foot') %>
