@@ -1,5 +1,5 @@
 require('dotenv').config();
-require('pg'); // ensure pg is bundled for vercel
+require('pg'); 
 const { Sequelize, DataTypes, Op } = require('sequelize');
 
 const sequelize = new Sequelize(process.env.PGDATABASE, process.env.PGUSER, process.env.PGPASSWORD, {
@@ -11,7 +11,7 @@ const sequelize = new Sequelize(process.env.PGDATABASE, process.env.PGUSER, proc
   logging: false
 });
 
-// Models (timestamps disabled)
+
 const SectorModel = sequelize.define('Sector', {
   id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
   sector_name: { type: DataTypes.STRING, allowNull: false }
