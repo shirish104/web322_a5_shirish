@@ -162,7 +162,6 @@ app.use((req, res) => {
   res.status(404).render("404", { message: "Page Not Found", page: req.path });
 });
 
-/* --------------------------- START SERVER ------------------------------- */
 
 data
   .initialize()
